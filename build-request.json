@@ -1,0 +1,275 @@
+{
+  "kind": "build_request",
+  "title": "Elite Serve corporate website with lead forms, registration/login, and admin/user dashboards (no email notifications)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a mobile-responsive, SEO-friendly corporate marketing website for Elite Serve with consistent top-level navigation across all pages and a premium, clean layout.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Build a professional, corporate website for Elite Serve... clean, SEO-friendly, mobile-responsive design.",
+          "Fully mobile-responsive... Clean, modern, corporate UI (premium look)",
+          "Consistent navigation across all pages"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages render correctly on mobile, tablet, and desktop without horizontal scrolling.",
+        "A single shared header/nav and footer are used across the site.",
+        "Pages use semantic headings (H1/H2/H3) and include per-page title/meta description support."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Apply Elite Serve brand styling using the provided color palette (#121212, #0A1F44, #BFC5CC) across typography, backgrounds, borders, and interactive states, and define a cohesive non-blue/purple corporate visual theme (typography scale, spacing, button styles, card styles) used consistently site-wide.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "#121212\n#0A1F44\n#BFC5CC\nuse these colour palate"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Tailwind theme tokens (or a centralized styling approach) reflect the provided palette.",
+        "Buttons/links/forms have consistent hover/focus/active styles.",
+        "The theme is applied consistently across all pages and dashboards."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement the required public pages and their content sections: Home (hero, overview/mission, B2B/B2C highlights, CTA buttons Contact/Register/Services), About Us (background/vision, service model explanation, Founder & CEO section with leadership-focused introduction and no student references), Services (B2B + B2C sections plus the specified sourcing model and B2B partnership model clarifications, and include LinkedIn as a contact/social link), Pricing (engagement models, B2B/B2C packages, contact-for-quote where needed), Terms & Conditions (legal policies/terms/responsibilities/disclaimers), Contact Us (company contact info + enquiry form + WhatsApp integration).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Pages Required",
+          "5.1 Home",
+          "5.2 About Us",
+          "5.3 Services",
+          "add linkdin too",
+          "5.4 Pricing",
+          "5.5 Terms & Conditions",
+          "5.6 Contact Us"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each page is reachable via navigation and has content sections matching the provided outline.",
+        "Services page includes: end-to-end recruitment, replacement guarantee during contract period, flexible hiring, long-term and short-term hiring.",
+        "LinkedIn link is present in a consistent location (e.g., header/footer/contact section) and is configurable.",
+        "CTA buttons on Home route to the correct pages/sections."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add a site-wide floating WhatsApp button visible on all pages that opens WhatsApp chat using a configurable phone number/message.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Floating WhatsApp button visible on all pages",
+          "WhatsApp integration"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Floating button is visible on every route/page.",
+        "Clicking the button opens a WhatsApp deep link (wa.me / whatsapp://) with the configured phone number.",
+        "Button does not overlap key UI on mobile (tested at common breakpoints)."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Build a Contact Us enquiry form with client-side validation for Name, Email, Phone, and Message, submit it to the backend, and persist enquiries for admin review.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Enquiry form with validation: Name Email Phone Message",
+          "Email notifications to admin for: New enquiry submissions"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form prevents submission when required fields are invalid and shows English validation messages.",
+        "Successful submission stores an enquiry record in backend stable storage with timestamp.",
+        "Admin dashboard can list submitted enquiries with their fields."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build a dedicated registration / service request form (“Want to Hire”) that captures Full Name, Date of Birth, Phone Number, Email Address, Occupation, and Salary, and persist submissions in the backend for later review.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "6.1 Registration (“Want to Hire” / Service Request Form)",
+          "Fields Required: Full Name Date of Birth Phone Number Email Address Occupation Salary"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All required fields are validated on the client and validated again on the backend.",
+        "Successful submission is stored in stable backend storage with timestamp.",
+        "Admin dashboard can view registration records and their fields."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement user accounts so registered users can create credentials, log in, and log out securely; store user account data and registration data in the backend; provide a basic user dashboard that shows the user’s submitted registration details (read-only).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Allow users to register, store their data, and log in",
+          "Registered users should be able to: Log in using credentials Log out securely",
+          "User Dashboard (Basic): View submitted registration details"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can sign up and then log in with their credentials.",
+        "Passwords are not stored in plaintext; backend stores a salted hash (or equivalent secure derived representation).",
+        "After login, the user can access a dashboard page showing their submitted registration details (and no advanced self-service features).",
+        "Logout clears the session and blocks access to the user dashboard until re-authenticated."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Implement a secure admin dashboard with admin authentication that can view and manage: contact enquiries, B2B registrations, and B2C service requests; include filtering and an optional export to CSV.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Admin Dashboard",
+          "View and manage: Contact enquiries B2B registrations B2C service requests",
+          "Ability to filter and review user data",
+          "Optional export functionality (CSV/Excel)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin login is required to access admin routes and data.",
+        "Admin can view separate lists (or clearly segmented views) for enquiries and registrations/requests.",
+        "Admin can filter lists by at least date range and free-text search (e.g., name/email/phone).",
+        "Admin can export filtered results to CSV from the UI."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Provide easy-to-edit site content via an admin-editable content model for key page sections (e.g., hero text, about text, service descriptions, pricing notes, contact details, social links) so non-developers can update copy without code changes.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Easy-to-edit content (CMS or admin panel)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can edit and save content for at least: Home hero, About overview, Services text blocks, Pricing notes, Contact details, LinkedIn link, WhatsApp phone/message.",
+        "Public pages render the saved content from backend storage.",
+        "Edits persist across canister upgrades via stable storage (no data loss after redeploy)."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Enforce security and performance basics: frontend + backend validation for all forms, basic spam protection on public forms, secure session handling, and optimized asset loading.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Frontend and backend form validation",
+          "Secure password storage",
+          "Basic spam protection",
+          "Optimized loading speed and performance"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend rejects malformed/invalid submissions even if frontend validation is bypassed.",
+        "Public forms include at least one spam mitigation (e.g., honeypot field and/or request throttling).",
+        "Authenticated endpoints require valid session/auth context; unauthenticated calls are rejected.",
+        "Frontend uses reasonable loading states and avoids blocking large assets on initial render."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Proceed without implementing any email notification functionality for enquiries or registrations.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "option 1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "No email-sending code paths exist for admin notifications.",
+        "UI copy does not promise email notifications."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Generate and include essential static brand visuals as local assets and reference them in the UI.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Build a professional, corporate website... premium, professional staffing and service brand"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images are placed in frontend/public/assets/generated and used in the site (e.g., header/footer/logo area and home hero).",
+        "Images load correctly in production build and do not require backend routing."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor with all logic in the main actor file.",
+    "Do not implement email notifications (user selected option 1).",
+    "User-facing text must be in English.",
+    "Do not edit frontend immutable paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui (compose/wrap instead)."
+  ],
+  "nonGoals": [
+    "Build a full CRM (pipeline management, automated follow-ups, task management).",
+    "Implement real-time chat or WebSocket-based features.",
+    "Integrate third-party authentication providers (only custom credentials or Internet Identity, if used, are acceptable).",
+    "Implement advanced user self-service features beyond viewing submitted registration details."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Elite Serve wordmark logo on transparent background (elite-serve-wordmark.dim_800x240.png)",
+      "Abstract corporate hero background with dark charcoal + deep navy tones (elite-serve-hero-bg.dim_1920x1080.png)",
+      "Minimal icon set: recruitment, staffing, security, housekeeping in a consistent line style (elite-serve-icons.dim_512x512.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

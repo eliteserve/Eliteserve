@@ -1,0 +1,141 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-10T15:43:29.395Z",
+  "summary": "Diff adds a new Motoko backend actor with enquiry/registration/content/profile types and a React frontend with routing, shared layout (header/footer), WhatsApp floating button, enquiry/registration forms (with honeypot + throttling), admin tables with filtering + CSV export, and an admin site-content editor. Several BuildRequest requirements cannot be confirmed or appear unimplemented based on the provided truncated diff (notably stable storage across upgrades, per-page SEO usage, and credential-based accounts/password hashing).",
+  "missing_requirements": [
+    {
+      "id": "REQ-7",
+      "requirement": "User accounts with sign-up/login/logout using user-created credentials and secure password storage (salted hash / derived representation), plus user dashboard showing submitted registration details.",
+      "reason": "The diff shows authentication via Internet Identity (useInternetIdentity hook + LoginButton) and access control by Principal, but no evidence of custom credential signup/login or password hashing/storage in the backend.",
+      "evidence": [
+        "frontend/src/components/auth/LoginButton.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "Admin-editable content model must include editable LinkedIn link and WhatsApp phone/message (and persist across upgrades via stable storage).",
+      "reason": "Backend SiteContent type includes heroText/aboutText/serviceDescriptions/pricingNotes/contactDetails/socialLinks, but there is no explicit WhatsApp phone/message field in the content model, and persistence across upgrades is not evidenced (no stable vars/upgrade hooks shown in truncated backend).",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/admin/SiteContentEditor.tsx",
+        "frontend/src/components/WhatsAppFloatingButton.tsx"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Persist contact enquiries for admin review in stable storage with timestamp.",
+      "reason": "Timestamps are present (Time.now) and admin listing UI exists, but the backend snippet shows in-memory Map initialization and does not show stable storage or upgrade persistence for enquiries due to truncation.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/admin/EnquiriesTable.tsx"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Persist registrations/service requests in stable storage with timestamp; admin can view registration records.",
+      "reason": "Timestamps and admin table exist, but stable persistence across upgrades is not evidenced in the truncated backend snippet (Map.empty + counters shown without stable/upgrade handling).",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/admin/RegistrationsTable.tsx"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "Per-page title/meta description support for SEO across public pages.",
+      "reason": "A Seo component exists, but the diff does not show it being used by individual pages/routes (pages are omitted/truncated), so per-page meta support cannot be confirmed from the provided evidence.",
+      "evidence": [
+        "frontend/src/components/Seo.tsx",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Centralized theme tokens/styling reflecting the specified palette (#121212, #0A1F44, #BFC5CC) applied consistently across site and dashboards.",
+      "reason": "UI uses Tailwind utility classes (e.g., bg-background, text-primary), but no Tailwind theme/token configuration or explicit palette application is shown in the diff summary, so alignment to the exact palette cannot be verified.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/SiteHeader.tsx",
+        "frontend/src/components/SiteFooter.tsx"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "Generated images must be placed in frontend/public/assets/generated and used in the UI.",
+      "reason": "UI references the wordmark image path, but the diff summary does not include evidence that the required generated image files were added under frontend/public/assets/generated (some added files are omitted due to limits).",
+      "evidence": [
+        "frontend/src/components/SiteHeader.tsx",
+        "frontend/src/components/SiteFooter.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Admin-token/secret passed via URL parameter (caffeineAdminToken) and used to initialize access control on actor creation.",
+      "reason": "BuildRequest does not specify using a URL-secret parameter for admin authorization; it only requires secure admin authentication. This is an extra mechanism not requested and may introduce security concerns.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "User profile capture flow (ProfileSetupModal) storing a caller UserProfile separate from the registration/service-request form.",
+      "reason": "BuildRequest focuses on registration/service-request submissions and dashboards; an additional profile model + modal onboarding is not requested.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/auth/ProfileSetupModal.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "description": "Footer includes promotional attribution link to caffeine.ai with a heart symbol in the copy.",
+      "reason": "BuildRequest does not ask for third-party promotional attribution in UI; this is additional content not requested.",
+      "evidence": [
+        "frontend/src/components/SiteFooter.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.66,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/BrandTokens.ts",
+    "frontend/src/components/Seo.tsx",
+    "frontend/src/components/SiteFooter.tsx",
+    "frontend/src/components/SiteHeader.tsx",
+    "frontend/src/components/SiteLayout.tsx",
+    "frontend/src/components/WhatsAppFloatingButton.tsx",
+    "frontend/src/components/admin/EnquiriesTable.tsx",
+    "frontend/src/components/admin/RegistrationsTable.tsx",
+    "frontend/src/components/admin/SiteContentEditor.tsx",
+    "frontend/src/components/auth/LoginButton.tsx",
+    "frontend/src/components/auth/ProfileSetupModal.tsx",
+    "frontend/src/components/auth/RequireAdmin.tsx",
+    "frontend/src/components/auth/RequireAuth.tsx",
+    "frontend/src/components/forms/ContactEnquiryForm.tsx",
+    "frontend/src/components/forms/RegistrationForm.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AboutPage.tsx",
+    "frontend/src/pages/AdminDashboardPage.tsx",
+    "frontend/src/pages/ContactPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/PricingPage.tsx",
+    "frontend/src/pages/RegisterPage.tsx",
+    "frontend/src/pages/ServicesPage.tsx",
+    "frontend/src/pages/TermsPage.tsx",
+    "frontend/src/pages/UserDashboardPage.tsx",
+    "frontend/src/utils/csv.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

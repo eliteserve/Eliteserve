@@ -1,0 +1,451 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Elite Serve corporate website with lead forms and role-based dashboards (frontend)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create a mobile-responsive, SEO-friendly marketing site structure with shared navigation and footer across all pages.",
+      "acceptanceCriteria": [
+        "All pages render correctly on mobile, tablet, and desktop without horizontal scrolling.",
+        "A single shared header/nav and footer are used across the site.",
+        "Pages use semantic headings (H1/H2/H3) and include per-page title/meta description support."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the main app shell with routing for all required public pages plus user/admin dashboards, using a single shared layout wrapper for consistent header/footer. Include route-level code splitting for performance."
+        },
+        {
+          "path": "frontend/src/components/SiteLayout.tsx",
+          "operation": "create",
+          "description": "Create a shared layout component that renders the premium corporate header/nav, footer, and a main content container used across all pages."
+        },
+        {
+          "path": "frontend/src/components/SiteHeader.tsx",
+          "operation": "create",
+          "description": "Implement a responsive top navigation (desktop + mobile) with consistent links across all pages. Use shadcn-ui components (e.g., Navigation Menu / Sheet) to support accessible navigation; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/SiteFooter.tsx",
+          "operation": "create",
+          "description": "Implement a consistent footer containing key links (Terms, Services, Pricing, Contact) and social/contact links."
+        },
+        {
+          "path": "frontend/src/components/Seo.tsx",
+          "operation": "create",
+          "description": "Add a lightweight SEO helper component to set per-page document title and meta description from each route component (no new top-level pages)."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Enhance baseline SEO by ensuring the HTML includes appropriate language, title fallback, and a meta description placeholder that the app can update at runtime."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Apply Elite Serve brand styling and a cohesive premium theme across typography, components, and interactive states.",
+      "acceptanceCriteria": [
+        "Tailwind theme tokens (or a centralized styling approach) reflect the provided palette.",
+        "Buttons/links/forms have consistent hover/focus/active styles.",
+        "The theme is applied consistently across all pages and dashboards."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme tokens to incorporate the Elite Serve palette (#121212, #0A1F44, #BFC5CC) and define consistent semantic colors (primary/foreground, muted, card, borders) for a non-blue/purple premium corporate look."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styles and CSS variables used by Tailwind/shadcn-ui theme tokens (typography scale, spacing rhythm, focus rings, button/card base styling) aligned to the provided palette. Use this as the centralized styling entry point."
+        },
+        {
+          "path": "frontend/src/components/BrandTokens.ts",
+          "operation": "create",
+          "description": "Add a small centralized constants file for brand values (e.g., LinkedIn URL, WhatsApp phone/message defaults, company name) used consistently across pages and dashboards."
+        },
+        {
+          "path": "frontend/src/components/ui/BrandButton.tsx",
+          "operation": "create",
+          "description": "Create a wrapper component around shadcn-ui Button styles to enforce consistent corporate button variants and interactive states site-wide; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement required public pages with outlined content sections, CTAs, and a configurable LinkedIn link.",
+      "acceptanceCriteria": [
+        "Each page is reachable via navigation and has content sections matching the provided outline.",
+        "Services page includes: end-to-end recruitment, replacement guarantee during contract period, flexible hiring, long-term and short-term hiring.",
+        "LinkedIn link is present in a consistent location (e.g., header/footer/contact section) and is configurable.",
+        "CTA buttons on Home route to the correct pages/sections."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create Home page with hero, overview/mission, B2B/B2C highlights, and CTA buttons to Contact/Register/Services. Use semantic headings and the Seo component."
+        },
+        {
+          "path": "frontend/src/pages/AboutPage.tsx",
+          "operation": "create",
+          "description": "Create About Us page with background/vision, service model explanation, and Founder & CEO section (leadership-focused; no student references). Use semantic headings and the Seo component."
+        },
+        {
+          "path": "frontend/src/pages/ServicesPage.tsx",
+          "operation": "create",
+          "description": "Create Services page with B2B and B2C sections, sourcing model explanation, B2B partnership clarifications, and explicit bullets: end-to-end recruitment, replacement guarantee during contract period, flexible hiring, long-term and short-term hiring. Include LinkedIn as a contact/social link in a consistent location. Use semantic headings and the Seo component."
+        },
+        {
+          "path": "frontend/src/pages/PricingPage.tsx",
+          "operation": "create",
+          "description": "Create Pricing page covering engagement models, B2B/B2C packages, and contact-for-quote notes. Use semantic headings and the Seo component."
+        },
+        {
+          "path": "frontend/src/pages/TermsPage.tsx",
+          "operation": "create",
+          "description": "Create Terms & Conditions page with legal policies/terms/responsibilities/disclaimers in English. Use semantic headings and the Seo component."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "create",
+          "description": "Create Contact Us page with company contact info section, LinkedIn link, WhatsApp guidance, and embed the enquiry form component (implemented under REQ-5). Use semantic headings and the Seo component."
+        },
+        {
+          "path": "frontend/src/components/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Wire navigation links to Home, About, Services, Pricing, Terms, Contact, and Register/Want to Hire. Ensure consistent top-level navigation across all pages. Use shadcn-ui navigation primitives as needed; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/SiteFooter.tsx",
+          "operation": "modify",
+          "description": "Add a consistent LinkedIn link and contact details section in the footer, sourced from editable site content (REQ-9) with safe fallbacks."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add a site-wide floating WhatsApp button with configurable phone number and prefilled message.",
+      "acceptanceCriteria": [
+        "Floating button is visible on every route/page.",
+        "Clicking the button opens a WhatsApp deep link (wa.me / whatsapp://) with the configured phone number.",
+        "Button does not overlap key UI on mobile (tested at common breakpoints)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/WhatsAppFloatingButton.tsx",
+          "operation": "create",
+          "description": "Implement a floating WhatsApp CTA component that builds a deep link from configurable phone/message (from admin-editable site content when available, otherwise BrandTokens defaults)."
+        },
+        {
+          "path": "frontend/src/components/SiteLayout.tsx",
+          "operation": "modify",
+          "description": "Render the WhatsAppFloatingButton within the shared site layout so it appears on every route without overlapping key UI at mobile breakpoints."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Build the Contact Us enquiry form with client-side validation and submit/persist via backend capability for admin review.",
+      "acceptanceCriteria": [
+        "Form prevents submission when required fields are invalid and shows English validation messages.",
+        "Successful submission stores an enquiry record in backend stable storage with timestamp.",
+        "Admin dashboard can list submitted enquiries with their fields."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/forms/ContactEnquiryForm.tsx",
+          "operation": "create",
+          "description": "Create Contact enquiry form UI for Name, Email, Phone, Message with client-side validation, loading/error/success states, and submission via backendInterface.submitContactEnquiry. Use shadcn-ui form inputs/components for consistent styling and accessibility; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "modify",
+          "description": "Wire ContactEnquiryForm into the Contact Us page and ensure the page copy does not mention email notifications."
+        },
+        {
+          "path": "frontend/src/hooks/useContactEnquiry.ts",
+          "operation": "create",
+          "description": "Add a React Query mutation hook for submitContactEnquiry with standardized error handling and cache behavior using useActor()."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build the dedicated “Want to Hire” registration/service request form with required fields and backend submission.",
+      "acceptanceCriteria": [
+        "All required fields are validated on the client and validated again on the backend.",
+        "Successful submission is stored in stable backend storage with timestamp.",
+        "Admin dashboard can view registration records and their fields."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/RegisterPage.tsx",
+          "operation": "create",
+          "description": "Create the dedicated “Want to Hire” page containing the registration/service request form and supporting premium corporate copy. Use semantic headings and the Seo component."
+        },
+        {
+          "path": "frontend/src/components/forms/RegistrationForm.tsx",
+          "operation": "create",
+          "description": "Create registration form UI capturing Full Name, Date of Birth, Phone Number, Email Address, Occupation, Salary with client-side validation, loading/error/success states, and submission via backendInterface.submitRegistration. Use shadcn-ui form inputs/components for consistent styling and accessibility; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useRegistration.ts",
+          "operation": "create",
+          "description": "Add a React Query mutation hook for submitRegistration and a query hook for getMyRegistrations to support user dashboard read-only viewing."
+        },
+        {
+          "path": "frontend/src/components/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Ensure top-level navigation includes a clear CTA link to the Register/Want to Hire page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement user login/logout and a basic user dashboard to view the user’s submitted registration details (read-only).",
+      "acceptanceCriteria": [
+        "Users can sign up and then log in with their credentials.",
+        "Passwords are not stored in plaintext; backend stores a salted hash (or equivalent secure derived representation).",
+        "After login, the user can access a dashboard page showing their submitted registration details (and no advanced self-service features).",
+        "Logout clears the session and blocks access to the user dashboard until re-authenticated."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Implement a login/logout button using the existing Internet Identity hook and React Query cache clearing behavior. This supports the authorization component’s authentication flow; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Implement a first-login profile setup modal to capture user name (and email if desired to match UserProfile shape) and save via backendInterface.saveCallerUserProfile. Follow the authorization component guidance to prevent modal flash; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/RequireAuth.tsx",
+          "operation": "create",
+          "description": "Create a route guard that requires authentication (Internet Identity identity present) before showing protected user routes, otherwise shows an access-denied/login prompt. Align with the authorization component’s access control UI guidance; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/UserDashboardPage.tsx",
+          "operation": "create",
+          "description": "Create a basic user dashboard that displays the current user profile (name) and the user’s submitted registration details (read-only) using backendInterface.getMyRegistrations."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire protected routes for the user dashboard and add login/profile setup handling at the app-shell level so authenticated users can reach the dashboard."
+        },
+        {
+          "path": "frontend/src/components/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Add LoginButton and a link to the User Dashboard when authenticated, without exposing sensitive identifiers (avoid displaying principal id)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement an admin dashboard UI with admin-only access, filtering, and CSV export for enquiries and registrations.",
+      "acceptanceCriteria": [
+        "Admin login is required to access admin routes and data.",
+        "Admin can view separate lists (or clearly segmented views) for enquiries and registrations/requests.",
+        "Admin can filter lists by at least date range and free-text search (e.g., name/email/phone).",
+        "Admin can export filtered results to CSV from the UI."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/RequireAdmin.tsx",
+          "operation": "create",
+          "description": "Create an admin route guard that checks admin role via backendInterface.getCallerUserRole or backendInterface.isCallerAdmin and blocks non-admins with an access-denied UI. This leverages the authorization component’s role-based access control model; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AdminDashboardPage.tsx",
+          "operation": "create",
+          "description": "Create an admin dashboard with segmented views/tabs for Contact Enquiries and Registrations/Requests. Include filtering (date range + free-text) and CSV export of the current filtered dataset."
+        },
+        {
+          "path": "frontend/src/components/admin/EnquiriesTable.tsx",
+          "operation": "create",
+          "description": "Build a table/list UI for contact enquiries with basic columns and filter controls. Use shadcn-ui table/input components to ensure consistent styling; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/RegistrationsTable.tsx",
+          "operation": "create",
+          "description": "Build a table/list UI for registrations/requests with basic columns and filter controls. Use shadcn-ui table/input components to ensure consistent styling; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/utils/csv.ts",
+          "operation": "create",
+          "description": "Add a small CSV export utility to generate and download CSV files for filtered enquiries/registrations without any server-side processing."
+        },
+        {
+          "path": "frontend/src/hooks/useAdminData.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for admin data fetching (getAllContactEnquiries, getAllRegistrations) with loading/error states and cache keys scoped to the authenticated identity via useActor()."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the admin dashboard route(s) and wrap them with RequireAdmin to ensure admin login is required."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Provide admin-editable site content for key page sections and render saved content on public pages.",
+      "acceptanceCriteria": [
+        "Admin can edit and save content for at least: Home hero, About overview, Services text blocks, Pricing notes, Contact details, LinkedIn link, WhatsApp phone/message.",
+        "Public pages render the saved content from backend storage.",
+        "Edits persist across canister upgrades via stable storage (no data loss after redeploy)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useSiteContent.ts",
+          "operation": "create",
+          "description": "Add React Query hooks to fetch and update site content via backendInterface.getSiteContent and backendInterface.updateSiteContent, including loading/error states and cache invalidation."
+        },
+        {
+          "path": "frontend/src/components/admin/SiteContentEditor.tsx",
+          "operation": "create",
+          "description": "Create an admin-only editor UI for key content fields (Home hero, About overview, Services text blocks, Pricing notes, Contact details, social links including LinkedIn, and WhatsApp phone/message). Use shadcn-ui inputs/textarea components; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AdminDashboardPage.tsx",
+          "operation": "modify",
+          "description": "Add a dedicated section/tab inside the admin dashboard to edit and save site content using SiteContentEditor (no new top-level pages beyond the required dashboard)."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Render Home hero and key marketing copy from fetched site content with safe defaults if content is missing."
+        },
+        {
+          "path": "frontend/src/pages/AboutPage.tsx",
+          "operation": "modify",
+          "description": "Render About overview text from fetched site content with safe defaults if content is missing."
+        },
+        {
+          "path": "frontend/src/pages/ServicesPage.tsx",
+          "operation": "modify",
+          "description": "Render service descriptions/text blocks and social links (including LinkedIn) from fetched site content with safe defaults if content is missing."
+        },
+        {
+          "path": "frontend/src/pages/PricingPage.tsx",
+          "operation": "modify",
+          "description": "Render pricing notes from fetched site content with safe defaults if content is missing."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "modify",
+          "description": "Render contact details, LinkedIn link, and WhatsApp phone/message from fetched site content with safe defaults if content is missing."
+        },
+        {
+          "path": "frontend/src/components/WhatsAppFloatingButton.tsx",
+          "operation": "modify",
+          "description": "Use fetched site content to populate WhatsApp phone/message when available, otherwise fall back to BrandTokens defaults."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Enforce security/performance basics on the frontend: validation, basic spam mitigation, secure session UX, and optimized loading states.",
+      "acceptanceCriteria": [
+        "Backend rejects malformed/invalid submissions even if frontend validation is bypassed.",
+        "Public forms include at least one spam mitigation (e.g., honeypot field and/or request throttling).",
+        "Authenticated endpoints require valid session/auth context; unauthenticated calls are rejected.",
+        "Frontend uses reasonable loading states and avoids blocking large assets on initial render."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/forms/ContactEnquiryForm.tsx",
+          "operation": "modify",
+          "description": "Add basic spam mitigation: a hidden honeypot field and a lightweight client-side throttle (e.g., last-submit timestamp in memory/localStorage). Ensure validation messages are in English and include clear loading states."
+        },
+        {
+          "path": "frontend/src/components/forms/RegistrationForm.tsx",
+          "operation": "modify",
+          "description": "Add basic spam mitigation: a hidden honeypot field and a lightweight client-side throttle (e.g., last-submit timestamp in memory/localStorage). Ensure validation messages are in English and include clear loading states."
+        },
+        {
+          "path": "frontend/src/components/auth/RequireAuth.tsx",
+          "operation": "modify",
+          "description": "Handle unauthorized errors from backend traps gracefully by showing an access-denied screen and prompting login, without leaking sensitive details."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Implement route-level lazy loading (React.lazy/Suspense) and global loading fallbacks to optimize initial render and avoid blocking large assets."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Ensure the UI and codebase include no email notification functionality or promises.",
+      "acceptanceCriteria": [
+        "No email-sending code paths exist for admin notifications.",
+        "UI copy does not promise email notifications."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "modify",
+          "description": "Review and adjust copy to avoid promising email notifications after enquiry submission; confirm success messaging is generic (e.g., 'submitted successfully')."
+        },
+        {
+          "path": "frontend/src/pages/RegisterPage.tsx",
+          "operation": "modify",
+          "description": "Review and adjust copy to avoid promising email notifications after registration/service request submission; confirm success messaging is generic."
+        },
+        {
+          "path": "frontend/src/pages/AdminDashboardPage.tsx",
+          "operation": "modify",
+          "description": "Ensure admin UI does not reference email alerts/notifications for new submissions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Include generated static brand visuals as local assets and reference them in the UI.",
+      "acceptanceCriteria": [
+        "Generated images are placed in frontend/public/assets/generated and used in the site (e.g., header/footer/logo area and home hero).",
+        "Images load correctly in production build and do not require backend routing."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/elite-serve-wordmark.dim_800x240.png",
+          "operation": "create",
+          "description": "Add the generated Elite Serve wordmark logo asset as a static file for use in header/footer branding."
+        },
+        {
+          "path": "frontend/public/assets/generated/elite-serve-hero-bg.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated abstract corporate hero background asset as a static file for use in the Home hero section."
+        },
+        {
+          "path": "frontend/public/assets/generated/elite-serve-icons.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated minimal icon set asset as a static file for use in Services highlights and/or Home highlights."
+        },
+        {
+          "path": "frontend/src/components/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Reference frontend/public/assets/generated/elite-serve-wordmark.dim_800x240.png in the header logo area (static asset usage)."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Reference frontend/public/assets/generated/elite-serve-hero-bg.dim_1920x1080.png in the hero section and use frontend/public/assets/generated/elite-serve-icons.dim_512x512.png for highlights where appropriate."
+        },
+        {
+          "path": "frontend/src/components/SiteFooter.tsx",
+          "operation": "modify",
+          "description": "Optionally reference frontend/public/assets/generated/elite-serve-wordmark.dim_800x240.png in the footer branding area to reinforce the premium corporate identity."
+        }
+      ]
+    }
+  ]
+}

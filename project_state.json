@@ -1,0 +1,179 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a professional, SEO-friendly, mobile-responsive corporate website for Elite Serve (recruitment & staffing) with lead-generation forms, user registration/login, basic user dashboard, and an admin dashboard to manage enquiries and registrations. Include a floating WhatsApp button site-wide, specified color palette, and proceed without email notifications.",
+  "architectural_notes": [
+    "Project is a website (marketing site) with lightweight dashboards; not a full CRM or full web app.",
+    "No email notification functionality (option 1 selected).",
+    "Use brand color palette: #121212, #0A1F44, #BFC5CC.",
+    "Include floating WhatsApp button on all pages.",
+    "Dashboards must remain simple/lightweight; follow-ups handled manually via call/email/WhatsApp."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Elite Serve wordmark logo on transparent background (elite-serve-wordmark.dim_800x240.png)\n- Abstract corporate hero background with dark charcoal + deep navy tones (elite-serve-hero-bg.dim_1920x1080.png)\n- Minimal icon set: recruitment, staffing, security, housekeeping in a consistent line style (elite-serve-icons.dim_512x512.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-mobile-responsive-seo-friendly-corporate-marketing-website-for-elite-serve-with-consistent-top-level-navigation-across-all-pages-and-a-premium-clean-layout",
+      "title": "Create a mobile-responsive, SEO-friendly corporate marketing website for Elite Serve with consistent top-level navigation across all pages and a premium, clean layout.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-elite-serve-brand-styling-using-the-provided-color-palette-121212-0a1f44-bfc5cc-across-typography-backgrounds-borders-and-interactive-states-and-define-a-cohesive-non-blue-purple-corporate-visual-theme-typography-scale-spacing-button-styles-card-styles-used-consistently-site-wide",
+      "title": "Apply Elite Serve brand styling using the provided color palette (#121212, #0A1F44, #BFC5CC) across typography, backgrounds, borders, and interactive states, and define a cohesive non-blue/purple corporate visual theme (typography scale, spacing, button styles, card styles) used consistently site-wide.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-required-public-pages-and-their-content-sections-home-hero-overview-mission-b2b-b2c-highlights-cta-buttons-contact-register-services-about-us-background-vision-service-model-explanation-founder-ceo-section-with-leadership-focused-introduction-and-no-student-references-services-b2b-b2c-sections-plus-the-specified-sourcing-model-and-b2b-partnership-model-clarifications-and-include-linkedin-as-a-contact-social-link-pricing-engagement-models-b2b-b2c-packages-contact-for-quote-where-needed-terms-conditions-legal-policies-terms-responsibilities-disclaimers-contact-us-company-contact-info-enquiry-form-whatsapp-integration",
+      "title": "Implement the required public pages and their content sections: Home (hero, overview/mission, B2B/B2C highlights, CTA buttons Contact/Register/Services), About Us (background/vision, service model explanation, Founder & CEO section with leadership-focused introduction and no student references), Services (B2B + B2C sections plus the specified sourcing model and B2B partnership model clarifications, and include LinkedIn as a contact/social link), Pricing (engagement models, B2B/B2C packages, contact-for-quote where needed), Terms & Conditions (legal policies/terms/responsibilities/disclaimers), Contact Us (company contact info + enquiry form + WhatsApp integration).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-site-wide-floating-whatsapp-button-visible-on-all-pages-that-opens-whatsapp-chat-using-a-configurable-phone-number-message",
+      "title": "Add a site-wide floating WhatsApp button visible on all pages that opens WhatsApp chat using a configurable phone number/message.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-contact-us-enquiry-form-with-client-side-validation-for-name-email-phone-and-message-submit-it-to-the-backend-and-persist-enquiries-for-admin-review",
+      "title": "Build a Contact Us enquiry form with client-side validation for Name, Email, Phone, and Message, submit it to the backend, and persist enquiries for admin review.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-dedicated-registration-service-request-form-want-to-hire-that-captures-full-name-date-of-birth-phone-number-email-address-occupation-and-salary-and-persist-submissions-in-the-backend-for-later-review",
+      "title": "Build a dedicated registration / service request form (“Want to Hire”) that captures Full Name, Date of Birth, Phone Number, Email Address, Occupation, and Salary, and persist submissions in the backend for later review.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-user-accounts-so-registered-users-can-create-credentials-log-in-and-log-out-securely-store-user-account-data-and-registration-data-in-the-backend-provide-a-basic-user-dashboard-that-shows-the-user-s-submitted-registration-details-read-only",
+      "title": "Implement user accounts so registered users can create credentials, log in, and log out securely; store user account data and registration data in the backend; provide a basic user dashboard that shows the user’s submitted registration details (read-only).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-secure-admin-dashboard-with-admin-authentication-that-can-view-and-manage-contact-enquiries-b2b-registrations-and-b2c-service-requests-include-filtering-and-an-optional-export-to-csv",
+      "title": "Implement a secure admin dashboard with admin authentication that can view and manage: contact enquiries, B2B registrations, and B2C service requests; include filtering and an optional export to CSV.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-easy-to-edit-site-content-via-an-admin-editable-content-model-for-key-page-sections-e-g-hero-text-about-text-service-descriptions-pricing-notes-contact-details-social-links-so-non-developers-can-update-copy-without-code-changes",
+      "title": "Provide easy-to-edit site content via an admin-editable content model for key page sections (e.g., hero text, about text, service descriptions, pricing notes, contact details, social links) so non-developers can update copy without code changes.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-enforce-security-and-performance-basics-frontend-backend-validation-for-all-forms-basic-spam-protection-on-public-forms-secure-session-handling-and-optimized-asset-loading",
+      "title": "Enforce security and performance basics: frontend + backend validation for all forms, basic spam protection on public forms, secure session handling, and optimized asset loading.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-proceed-without-implementing-any-email-notification-functionality-for-enquiries-or-registrations",
+      "title": "Proceed without implementing any email notification functionality for enquiries or registrations.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-essential-static-brand-visuals-as-local-assets-and-reference-them-in-the-ui",
+      "title": "Generate and include essential static brand visuals as local assets and reference them in the UI.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create Elite Serve corporate marketing website (mobile-responsive, clean premium UI, SEO-friendly) with consistent navigation and easy-to-edit content (CMS/admin panel).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement required site pages: Home, About Us (Founder & CEO section), Services (B2B/B2C with sourcing/partnership models and LinkedIn mention), Pricing, Terms & Conditions, Contact Us.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add site-wide floating WhatsApp button and WhatsApp integration on Contact page.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Build Contact Us enquiry form with validation (name, email, phone, message) and store submissions for admin review.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Build registration/service request form (“Want to Hire”) capturing required fields and saving data to database.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Implement user accounts: registration data persistence, secure login/logout, and basic user dashboard to view submitted registration details.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Implement secure admin dashboard to view/manage contact enquiries, B2B registrations, and B2C service requests; include filtering and optional CSV/Excel export.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Apply security & performance requirements: frontend/backend validation, secure password storage, basic spam protection, and optimized loading speed.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Apply Elite Serve brand color palette (#121212, #0A1F44, #BFC5CC) across the site design.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Proceed without email notifications (no admin email alerts for enquiries/registrations).",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Elite Serve",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

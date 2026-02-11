@@ -1,0 +1,372 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-10T15:43:29.399Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 12,
+    "implemented": 12,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Create a mobile-responsive, SEO-friendly corporate marketing website for Elite Serve with consistent top-level navigation across all pages and a premium, clean layout.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/SiteLayout.tsx",
+          "frontend/src/components/SiteHeader.tsx",
+          "frontend/src/components/SiteFooter.tsx",
+          "frontend/src/components/Seo.tsx",
+          "frontend/index.html"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/SiteLayout.tsx",
+          "frontend/src/components/SiteHeader.tsx",
+          "frontend/src/components/SiteFooter.tsx",
+          "frontend/src/components/Seo.tsx",
+          "frontend/index.html"
+        ]
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Enforce security and performance basics: frontend + backend validation for all forms, basic spam protection on public forms, secure session handling, and optimized asset loading.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/forms/ContactEnquiryForm.tsx",
+          "frontend/src/components/forms/RegistrationForm.tsx",
+          "frontend/src/components/auth/RequireAuth.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/forms/ContactEnquiryForm.tsx",
+          "frontend/src/components/forms/RegistrationForm.tsx",
+          "frontend/src/components/auth/RequireAuth.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Proceed without implementing any email notification functionality for enquiries or registrations.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/ContactPage.tsx",
+          "frontend/src/pages/RegisterPage.tsx",
+          "frontend/src/pages/AdminDashboardPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/ContactPage.tsx",
+          "frontend/src/pages/RegisterPage.tsx",
+          "frontend/src/pages/AdminDashboardPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Generate and include essential static brand visuals as local assets and reference them in the UI.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/assets/generated/elite-serve-wordmark.dim_800x240.png",
+          "frontend/public/assets/generated/elite-serve-hero-bg.dim_1920x1080.png",
+          "frontend/public/assets/generated/elite-serve-icons.dim_512x512.png",
+          "frontend/src/components/SiteHeader.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/components/SiteFooter.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/public/assets/generated/elite-serve-wordmark.dim_800x240.png",
+          "frontend/public/assets/generated/elite-serve-hero-bg.dim_1920x1080.png",
+          "frontend/public/assets/generated/elite-serve-icons.dim_512x512.png",
+          "frontend/src/components/SiteHeader.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/components/SiteFooter.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Apply Elite Serve brand styling using the provided color palette (#121212, #0A1F44, #BFC5CC) across typography, backgrounds, borders, and interactive states, and define a cohesive non-blue/purple corporate visual theme (typography scale, spacing, button styles, card styles) used consistently site-wide.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/tailwind.config.js",
+          "frontend/src/index.css",
+          "frontend/src/components/BrandTokens.ts",
+          "frontend/src/components/ui/BrandButton.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/tailwind.config.js",
+          "frontend/src/index.css",
+          "frontend/src/components/BrandTokens.ts"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Implement the required public pages and their content sections: Home (hero, overview/mission, B2B/B2C highlights, CTA buttons Contact/Register/Services), About Us (background/vision, service model explanation, Founder & CEO section with leadership-focused introduction and no student references), Services (B2B + B2C sections plus the specified sourcing model and B2B partnership model clarifications, and include LinkedIn as a contact/social link), Pricing (engagement models, B2B/B2C packages, contact-for-quote where needed), Terms & Conditions (legal policies/terms/responsibilities/disclaimers), Contact Us (company contact info + enquiry form + WhatsApp integration).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/pages/AboutPage.tsx",
+          "frontend/src/pages/ServicesPage.tsx",
+          "frontend/src/pages/PricingPage.tsx",
+          "frontend/src/pages/TermsPage.tsx",
+          "frontend/src/pages/ContactPage.tsx",
+          "frontend/src/components/SiteHeader.tsx",
+          "frontend/src/components/SiteFooter.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/pages/AboutPage.tsx",
+          "frontend/src/pages/ServicesPage.tsx",
+          "frontend/src/pages/PricingPage.tsx",
+          "frontend/src/pages/TermsPage.tsx",
+          "frontend/src/pages/ContactPage.tsx",
+          "frontend/src/components/SiteHeader.tsx",
+          "frontend/src/components/SiteFooter.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Add a site-wide floating WhatsApp button visible on all pages that opens WhatsApp chat using a configurable phone number/message.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/WhatsAppFloatingButton.tsx",
+          "frontend/src/components/SiteLayout.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/WhatsAppFloatingButton.tsx",
+          "frontend/src/components/SiteLayout.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Build a Contact Us enquiry form with client-side validation for Name, Email, Phone, and Message, submit it to the backend, and persist enquiries for admin review.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/forms/ContactEnquiryForm.tsx",
+          "frontend/src/pages/ContactPage.tsx",
+          "frontend/src/hooks/useContactEnquiry.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/forms/ContactEnquiryForm.tsx",
+          "frontend/src/pages/ContactPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Build a dedicated registration / service request form (“Want to Hire”) that captures Full Name, Date of Birth, Phone Number, Email Address, Occupation, and Salary, and persist submissions in the backend for later review.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/RegisterPage.tsx",
+          "frontend/src/components/forms/RegistrationForm.tsx",
+          "frontend/src/hooks/useRegistration.ts",
+          "frontend/src/components/SiteHeader.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/RegisterPage.tsx",
+          "frontend/src/components/forms/RegistrationForm.tsx",
+          "frontend/src/components/SiteHeader.tsx"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Implement user accounts so registered users can create credentials, log in, and log out securely; store user account data and registration data in the backend; provide a basic user dashboard that shows the user’s submitted registration details (read-only).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/auth/LoginButton.tsx",
+          "frontend/src/components/auth/ProfileSetupModal.tsx",
+          "frontend/src/components/auth/RequireAuth.tsx",
+          "frontend/src/pages/UserDashboardPage.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/SiteHeader.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/auth/LoginButton.tsx",
+          "frontend/src/components/auth/ProfileSetupModal.tsx",
+          "frontend/src/components/auth/RequireAuth.tsx",
+          "frontend/src/pages/UserDashboardPage.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/SiteHeader.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Implement a secure admin dashboard with admin authentication that can view and manage: contact enquiries, B2B registrations, and B2C service requests; include filtering and an optional export to CSV.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/auth/RequireAdmin.tsx",
+          "frontend/src/pages/AdminDashboardPage.tsx",
+          "frontend/src/components/admin/EnquiriesTable.tsx",
+          "frontend/src/components/admin/RegistrationsTable.tsx",
+          "frontend/src/utils/csv.ts",
+          "frontend/src/hooks/useAdminData.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/auth/RequireAdmin.tsx",
+          "frontend/src/pages/AdminDashboardPage.tsx",
+          "frontend/src/components/admin/EnquiriesTable.tsx",
+          "frontend/src/components/admin/RegistrationsTable.tsx",
+          "frontend/src/utils/csv.ts",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Provide easy-to-edit site content via an admin-editable content model for key page sections (e.g., hero text, about text, service descriptions, pricing notes, contact details, social links) so non-developers can update copy without code changes.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useSiteContent.ts",
+          "frontend/src/components/admin/SiteContentEditor.tsx",
+          "frontend/src/pages/AdminDashboardPage.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/pages/AboutPage.tsx",
+          "frontend/src/pages/ServicesPage.tsx",
+          "frontend/src/pages/PricingPage.tsx",
+          "frontend/src/pages/ContactPage.tsx",
+          "frontend/src/components/WhatsAppFloatingButton.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/admin/SiteContentEditor.tsx",
+          "frontend/src/pages/AdminDashboardPage.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/pages/AboutPage.tsx",
+          "frontend/src/pages/ServicesPage.tsx",
+          "frontend/src/pages/PricingPage.tsx",
+          "frontend/src/pages/ContactPage.tsx",
+          "frontend/src/components/WhatsAppFloatingButton.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/elite-serve-hero-bg.dim_1920x1080.png",
+    "frontend/public/assets/generated/elite-serve-icons.dim_512x512.png",
+    "frontend/public/assets/generated/elite-serve-wordmark.dim_800x240.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/BrandTokens.ts",
+    "frontend/src/components/Seo.tsx",
+    "frontend/src/components/SiteFooter.tsx",
+    "frontend/src/components/SiteHeader.tsx",
+    "frontend/src/components/SiteLayout.tsx",
+    "frontend/src/components/WhatsAppFloatingButton.tsx",
+    "frontend/src/components/admin/EnquiriesTable.tsx",
+    "frontend/src/components/admin/RegistrationsTable.tsx",
+    "frontend/src/components/admin/SiteContentEditor.tsx",
+    "frontend/src/components/auth/LoginButton.tsx",
+    "frontend/src/components/auth/ProfileSetupModal.tsx",
+    "frontend/src/components/auth/RequireAdmin.tsx",
+    "frontend/src/components/auth/RequireAuth.tsx",
+    "frontend/src/components/forms/ContactEnquiryForm.tsx",
+    "frontend/src/components/forms/RegistrationForm.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AboutPage.tsx",
+    "frontend/src/pages/AdminDashboardPage.tsx",
+    "frontend/src/pages/ContactPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/PricingPage.tsx",
+    "frontend/src/pages/RegisterPage.tsx",
+    "frontend/src/pages/ServicesPage.tsx",
+    "frontend/src/pages/TermsPage.tsx",
+    "frontend/src/pages/UserDashboardPage.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/src/utils/csv.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

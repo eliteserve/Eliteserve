@@ -1,0 +1,275 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-mobile-responsive-seo-friendly-corporate-marketing-website-for-elite-serve-with-consistent-top-level-navigation-across-all-pages-and-a-premium-clean-layout",
+      "featureTitle": "Create a mobile-responsive, SEO-friendly corporate marketing website for Elite Serve with consistent top-level navigation across all pages and a premium, clean layout.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/App.tsx",
+        "frontend/src/components/Seo.tsx",
+        "frontend/src/components/SiteFooter.tsx",
+        "frontend/src/components/SiteHeader.tsx",
+        "frontend/src/components/SiteLayout.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-elite-serve-brand-styling-using-the-provided-color-palette-121212-0a1f44-bfc5cc-across-typography-backgrounds-borders-and-interactive-states-and-define-a-cohesive-non-blue-purple-corporate-visual-theme-typography-scale-spacing-button-styles-card-styles-used-consistently-site-wide",
+      "featureTitle": "Apply Elite Serve brand styling using the provided color palette (#121212, #0A1F44, #BFC5CC) across typography, backgrounds, borders, and interactive states, and define a cohesive non-blue/purple corporate visual theme (typography scale, spacing, button styles, card styles) used consistently site-wide.",
+      "files": [
+        "frontend/src/components/BrandTokens.ts",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-required-public-pages-and-their-content-sections-home-hero-overview-mission-b2b-b2c-highlights-cta-buttons-contact-register-services-about-us-background-vision-service-model-explanation-founder-ceo-section-with-leadership-focused-introduction-and-no-student-references-services-b2b-b2c-sections-plus-the-specified-sourcing-model-and-b2b-partnership-model-clarifications-and-include-linkedin-as-a-contact-social-link-pricing-engagement-models-b2b-b2c-packages-contact-for-quote-where-needed-terms-conditions-legal-policies-terms-responsibilities-disclaimers-contact-us-company-contact-info-enquiry-form-whatsapp-integration",
+      "featureTitle": "Implement the required public pages and their content sections: Home (hero, overview/mission, B2B/B2C highlights, CTA buttons Contact/Register/Services), About Us (background/vision, service model explanation, Founder & CEO section with leadership-focused introduction and no student references), Services (B2B + B2C sections plus the specified sourcing model and B2B partnership model clarifications, and include LinkedIn as a contact/social link), Pricing (engagement models, B2B/B2C packages, contact-for-quote where needed), Terms & Conditions (legal policies/terms/responsibilities/disclaimers), Contact Us (company contact info + enquiry form + WhatsApp integration).",
+      "files": [
+        "frontend/src/components/SiteFooter.tsx",
+        "frontend/src/components/SiteHeader.tsx",
+        "frontend/src/pages/AboutPage.tsx",
+        "frontend/src/pages/ContactPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/PricingPage.tsx",
+        "frontend/src/pages/ServicesPage.tsx",
+        "frontend/src/pages/TermsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-site-wide-floating-whatsapp-button-visible-on-all-pages-that-opens-whatsapp-chat-using-a-configurable-phone-number-message",
+      "featureTitle": "Add a site-wide floating WhatsApp button visible on all pages that opens WhatsApp chat using a configurable phone number/message.",
+      "files": [
+        "frontend/src/components/SiteLayout.tsx",
+        "frontend/src/components/WhatsAppFloatingButton.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-contact-us-enquiry-form-with-client-side-validation-for-name-email-phone-and-message-submit-it-to-the-backend-and-persist-enquiries-for-admin-review",
+      "featureTitle": "Build a Contact Us enquiry form with client-side validation for Name, Email, Phone, and Message, submit it to the backend, and persist enquiries for admin review.",
+      "files": [
+        "frontend/src/components/forms/ContactEnquiryForm.tsx",
+        "frontend/src/pages/ContactPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-dedicated-registration-service-request-form-want-to-hire-that-captures-full-name-date-of-birth-phone-number-email-address-occupation-and-salary-and-persist-submissions-in-the-backend-for-later-review",
+      "featureTitle": "Build a dedicated registration / service request form (“Want to Hire”) that captures Full Name, Date of Birth, Phone Number, Email Address, Occupation, and Salary, and persist submissions in the backend for later review.",
+      "files": [
+        "frontend/src/components/SiteHeader.tsx",
+        "frontend/src/components/forms/RegistrationForm.tsx",
+        "frontend/src/pages/RegisterPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-user-accounts-so-registered-users-can-create-credentials-log-in-and-log-out-securely-store-user-account-data-and-registration-data-in-the-backend-provide-a-basic-user-dashboard-that-shows-the-user-s-submitted-registration-details-read-only",
+      "featureTitle": "Implement user accounts so registered users can create credentials, log in, and log out securely; store user account data and registration data in the backend; provide a basic user dashboard that shows the user’s submitted registration details (read-only).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/SiteHeader.tsx",
+        "frontend/src/components/auth/LoginButton.tsx",
+        "frontend/src/components/auth/ProfileSetupModal.tsx",
+        "frontend/src/components/auth/RequireAuth.tsx",
+        "frontend/src/pages/UserDashboardPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-secure-admin-dashboard-with-admin-authentication-that-can-view-and-manage-contact-enquiries-b2b-registrations-and-b2c-service-requests-include-filtering-and-an-optional-export-to-csv",
+      "featureTitle": "Implement a secure admin dashboard with admin authentication that can view and manage: contact enquiries, B2B registrations, and B2C service requests; include filtering and an optional export to CSV.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/admin/EnquiriesTable.tsx",
+        "frontend/src/components/admin/RegistrationsTable.tsx",
+        "frontend/src/components/auth/RequireAdmin.tsx",
+        "frontend/src/pages/AdminDashboardPage.tsx",
+        "frontend/src/utils/csv.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-provide-easy-to-edit-site-content-via-an-admin-editable-content-model-for-key-page-sections-e-g-hero-text-about-text-service-descriptions-pricing-notes-contact-details-social-links-so-non-developers-can-update-copy-without-code-changes",
+      "featureTitle": "Provide easy-to-edit site content via an admin-editable content model for key page sections (e.g., hero text, about text, service descriptions, pricing notes, contact details, social links) so non-developers can update copy without code changes.",
+      "files": [
+        "frontend/src/components/WhatsAppFloatingButton.tsx",
+        "frontend/src/components/admin/SiteContentEditor.tsx",
+        "frontend/src/pages/AboutPage.tsx",
+        "frontend/src/pages/AdminDashboardPage.tsx",
+        "frontend/src/pages/ContactPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/PricingPage.tsx",
+        "frontend/src/pages/ServicesPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-enforce-security-and-performance-basics-frontend-backend-validation-for-all-forms-basic-spam-protection-on-public-forms-secure-session-handling-and-optimized-asset-loading",
+      "featureTitle": "Enforce security and performance basics: frontend + backend validation for all forms, basic spam protection on public forms, secure session handling, and optimized asset loading.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/RequireAuth.tsx",
+        "frontend/src/components/forms/ContactEnquiryForm.tsx",
+        "frontend/src/components/forms/RegistrationForm.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-proceed-without-implementing-any-email-notification-functionality-for-enquiries-or-registrations",
+      "featureTitle": "Proceed without implementing any email notification functionality for enquiries or registrations.",
+      "files": [
+        "frontend/src/pages/AdminDashboardPage.tsx",
+        "frontend/src/pages/ContactPage.tsx",
+        "frontend/src/pages/RegisterPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-include-essential-static-brand-visuals-as-local-assets-and-reference-them-in-the-ui",
+      "featureTitle": "Generate and include essential static brand visuals as local assets and reference them in the UI.",
+      "files": [
+        "frontend/src/components/SiteFooter.tsx",
+        "frontend/src/components/SiteHeader.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
